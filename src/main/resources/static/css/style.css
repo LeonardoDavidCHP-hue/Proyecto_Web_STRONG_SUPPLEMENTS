@@ -1,0 +1,164 @@
+/* Estilos base */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #f4f4f9;
+}
+
+/* 1. ESTILOS DEL NAV */
+nav {
+    background-color: #1a1a1a;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+}
+.logo img {
+    height: 40px;
+    vertical-align: middle;
+}
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+}
+.nav-links a:hover {
+    color: #ff9900;
+}
+
+/* 2. ESTILOS DE LA PORTADA (HERO) */
+.portada {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1470&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+.portada h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+.portada p {
+    font-size: 1.2rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+}
+
+/* 3. ESTILOS DEL CONTENEDOR Y DIVS DE PRODUCTOS (GRID) */
+.contenedor-principal {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+.contenedor-principal h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+/* La malla que envuelve las tarjetas */
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+/* La tarjeta (Card) del producto individual */
+.producto-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s;
+}
+.producto-card:hover {
+    transform: translateY(-5px); /* Efecto flotante al pasar el mouse */
+}
+
+/* Contenedor de la foto */
+.producto-imagen {
+    width: 100%;
+    height: 200px;
+    object-fit: contain; /* Ajusta la imagen del suplemento sin deformarla */
+    background-color: #fff;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+/* Detalles dentro de la tarjeta */
+.producto-info {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: space-between;
+}
+.producto-nombre {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #333;
+    margin: 0 0 10px 0;
+    min-height: 44px; /* Evita que nombres largos desordenen las tarjetas */
+}
+.producto-precio {
+    font-size: 1.3rem;
+    color: #e44d26;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* Selector de cantidad y botón */
+.form-compra {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.fila-cantidad {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: #666;
+}
+.input-cantidad {
+    width: 60px;
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    text-align: center;
+}
+.btn-agregar {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: background 0.2s;
+}
+.btn-agregar:hover {
+    background-color: #218838;
+}
+
+/* 4. ESTILOS DEL FOOTER */
+footer {
+    background-color: #1a1a1a;
+    color: #888;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+    font-size: 0.9rem;
+}

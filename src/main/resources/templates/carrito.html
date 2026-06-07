@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/css/carrito.css}">
+</head>
+<body>
+
+<!-- 1. BLOQUE NAV (MENÚ DE NAVEGACIÓN - IDÉNTICO) -->
+<nav>
+    <div class="logo">
+        <img th:src="@{/css/images/logo.png}" alt="Logo de la Tienda">
+    </div>
+    <div class="nav-links">
+        <a th:href="@{/}">Inicio</a>
+        <a href="/productos">Productos</a>
+        <a href="@{/carrito}">Ver Carrito 🛒</a>
+    </div>
+</nav>
+
+<!-- 2. CONTENIDO PRINCIPAL DEL CARRITO -->
+<main class="contenedor-carrito">
+    <h1>Tu Carrito de Compras</h1>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio Unitario</th>
+            <th>Subtotal</th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- Bucle dinámico de Thymeleaf para tus productos en el carrito -->
+        <tr th:each="c : ${carrito}">
+            <td th:text="${c.nombre}" style="font-weight: bold;">Nombre del producto</td>
+            <td th:text="${c.cantidad}">1</td>
+            <td th:text="'$' + ${c.precio}">$0.00</td>
+            <td th:text="'$' + ${c.subtotal}" class="col-subtotal">$0.00</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- 3. DETALLE DE PAGO Y ACCIÓN -->
+    <div class="resumen-compra">
+        <div class="total-contenedor">
+            Total a pagar: <span class="total-monto" th:text="'$' + ${total}">$0.00</span>
+        </div>
+
+        <!-- Tu formulario de procesamiento de compra -->
+        <form action="/carrito/comprar" method="post">
+            <button type="submit" class="btn-comprar">Proceder al Pago</button>
+        </form>
+
+        <a href="/productos" class="seguir-comprando">← Seguir comprando suplementos</a>
+    </div>
+</main>
+
+<!-- 4. BLOQUE FOOTER (PIE DE PÁGINA) -->
+<footer>
+    <p>&copy; 2026 Suplementos FitStore - Proyecto Académico. Todos los derechos reservados.</p>
+</footer>
+
+</body>
+</html>
