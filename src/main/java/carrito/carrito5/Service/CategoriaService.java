@@ -1,38 +1,18 @@
 package carrito.carrito5.Service;
 
-import carrito.carrito5.Entity.Controller.Categoria;
-import carrito.carrito5.Entity.Controller.Marca;
-import carrito.carrito5.Repository.CategoriaRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
+import carrito.carrito5.Entity.Categoria;
 
 import java.util.List;
 
-@Service
-public class CategoriaService {
-@Autowired
-private CategoriaRepository categoriaRepository;
-    public List<Categoria> listar() {
-        return categoriaRepository.findAll();
-    }
+public interface CategoriaService {
 
-    public Categoria buscarPorId(Long id) {
-        return categoriaRepository.findById(id).orElse(null);
-    }
+    List<Categoria> listar();
 
-    public Categoria guardar(Categoria categoria) {
-        return categoriaRepository.save(categoria);
-    }
+    Categoria buscarPorId(Long id);
 
-    public void eliminar(Long id) {
-        categoriaRepository.deleteById(id);
-    }
+    Categoria guardar(Categoria categoria);
 
-    public Categoria actulizar(Long id , Categoria  categoria){
-        Categoria encontrado = categoriaRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Marca no encontrada con id: " + id));
-        encontrado.setCategoria(categoria.getCategoria());
-        return categoriaRepository.save(encontrado);
+    void eliminar(Long id);
 
-    }
+    Categoria actulizar(Long id , Categoria  categoria);
 }

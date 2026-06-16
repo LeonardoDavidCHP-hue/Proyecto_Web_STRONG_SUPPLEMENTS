@@ -1,7 +1,8 @@
 package carrito.carrito5.Controller;
 
-import carrito.carrito5.Entity.Controller.UsuarioRegistro;
+import carrito.carrito5.Entity.UsuarioRegistro;
 import carrito.carrito5.Service.UsuarioService;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;

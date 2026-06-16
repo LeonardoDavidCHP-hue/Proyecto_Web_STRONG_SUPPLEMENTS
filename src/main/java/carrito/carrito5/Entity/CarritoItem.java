@@ -1,4 +1,4 @@
-package carrito.carrito5.Entity.Controller;
+package carrito.carrito5.Entity;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

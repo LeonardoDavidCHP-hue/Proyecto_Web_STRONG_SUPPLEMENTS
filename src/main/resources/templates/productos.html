@@ -12,7 +12,7 @@
         <img th:src="@{/css/images2/logo.png}" alt="Logo de la Tienda">
     </div>
     <div class="nav-links">
-        <a th:href="@{/}">Inicio</a>
+        <a th:href="@{/tienda}">Inicio</a>
         <a th:href="@{/tienda}">Productos</a>
         <a th:href="@{/productos}" sec:authorize="hasRole('ADMIN')">Mantenimiento</a>
         <a th:href="@{/tienda/carrito}">Ver Carrito 🛒</a>

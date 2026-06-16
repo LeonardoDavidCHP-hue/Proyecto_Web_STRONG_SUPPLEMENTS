@@ -1,4 +1,4 @@
-package carrito.carrito5.Entity.Controller;
+package carrito.carrito5.Entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -9,18 +9,18 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class DetalleVenta {
+public class Producto {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private int cantidad;
+    private String nombre;
     private double precio;
-    private double subtotal;
-
+    private String imagen;
     @ManyToOne
-    private Producto producto;
 
+    private Categoria categoria;
     @ManyToOne
-    private Venta venta;
+    private Marca marca;
 }

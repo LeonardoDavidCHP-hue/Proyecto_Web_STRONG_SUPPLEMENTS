@@ -1,6 +1,6 @@
 package carrito.carrito5.Repository;
 
-import carrito.carrito5.Entity.Controller.Cliente;
+import carrito.carrito5.Entity.Cliente;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

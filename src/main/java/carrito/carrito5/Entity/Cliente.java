@@ -1,4 +1,4 @@
-package carrito.carrito5.Entity.Controller;
+package carrito.carrito5.Entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -8,14 +8,16 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+@Entity
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Entity
-public class Marca {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id ;
+public class Cliente {
 
-    private  String marca;
+   @Id
+   @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String nombre;
 }

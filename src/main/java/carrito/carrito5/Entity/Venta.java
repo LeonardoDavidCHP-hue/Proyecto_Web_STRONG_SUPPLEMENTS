@@ -1,4 +1,4 @@
-package carrito.carrito5.Entity.Controller;
+package carrito.carrito5.Entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

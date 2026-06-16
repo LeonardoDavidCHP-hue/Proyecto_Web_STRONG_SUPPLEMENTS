@@ -1,9 +1,11 @@
 package carrito.carrito5.Controller;
 
-import carrito.carrito5.Entity.Controller.Producto;
-import carrito.carrito5.Entity.Controller.ProductoDto;
+import carrito.carrito5.Entity.Producto;
+import carrito.carrito5.Entity.ProductoDto;
 import carrito.carrito5.Service.CategoriaService;
 import carrito.carrito5.Service.MarcaService;
+import carrito.carrito5.Service.impl.CategoriaServiceimpl;
+import carrito.carrito5.Service.impl.MarcaServiceimpl;
 import carrito.carrito5.Service.ProductoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;

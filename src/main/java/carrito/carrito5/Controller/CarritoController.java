@@ -1,12 +1,14 @@
 package carrito.carrito5.Controller;
 
-import carrito.carrito5.Entity.Controller.CarritoDto;
-import carrito.carrito5.Entity.Controller.CarritoItem;
-import carrito.carrito5.Entity.Controller.Cliente;
-import carrito.carrito5.Entity.Controller.Producto;
+import carrito.carrito5.Entity.CarritoAgregar;
+import carrito.carrito5.Entity.CarritoItem;
+import carrito.carrito5.Entity.Cliente;
+import carrito.carrito5.Entity.Producto;
 import carrito.carrito5.Repository.ClienteRepository;
 import carrito.carrito5.Repository.ProductoRepository;
+import carrito.carrito5.Service.ProductoService;
 import carrito.carrito5.Service.VentasService;
+
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
@@ -22,7 +24,7 @@ import java.util.List;
 public class CarritoController {
 
     @Autowired
-    private ProductoRepository productoRepository;
+    private ProductoService productoService;
 
     @Autowired
     private ClienteRepository clienteRepository;
@@ -32,16 +34,16 @@ public class CarritoController {
 
     @GetMapping
     public String productos(Model model) {
-        model.addAttribute("productos", productoRepository.findAll());
+        model.addAttribute("productos", productoService.listar());
         return "productos";
     }
 
     @PostMapping("/carrito/agregar")
-    public String agregar(@ModelAttribute CarritoDto dto,
+    public String agregar(@ModelAttribute CarritoAgregar dto,
                           HttpSession session) {
 
-        Producto p = productoRepository.findById(dto.getProductoId())
-                .orElseThrow();
+        Producto p = productoService.buscar(dto.getProductoId());
+
 
         List<CarritoItem> carrito =
                 (List<CarritoItem>) session.getAttribute("carrito");
