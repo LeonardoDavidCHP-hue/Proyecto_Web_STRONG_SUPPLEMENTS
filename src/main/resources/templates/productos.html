@@ -1,20 +1,41 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Suplementos FitStore</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 
 <nav>
     <div class="logo">
-        <img th:src="@{/css/images/logo.png}" alt="Logo de la Tienda">
+        <img th:src="@{/css/images2/logo.png}" alt="Logo de la Tienda">
     </div>
     <div class="nav-links">
         <a th:href="@{/}">Inicio</a>
-        <a href="/productos">Productos</a>
-        <a th:href="@{/carrito}">Ver Carrito 🛒</a>
+        <a th:href="@{/tienda}">Productos</a>
+        <a th:href="@{/productos}" sec:authorize="hasRole('ADMIN')">Mantenimiento</a>
+        <a th:href="@{/tienda/carrito}">Ver Carrito 🛒</a>
+    </div>
+
+    <div class="auth-section" style="display: flex; align-items: center; gap: 15px; margin-left: auto;">
+
+        <div sec:authorize="isAuthenticated()" style="color: white; display: flex; align-items: center; gap: 10px;">
+            <span>Hola, <strong sec:authentication="name">Usuario</strong>!</span>
+
+            <form th:action="@{/logout}" method="post" style="margin: 0;">
+                <button type="submit" style="background-color: #dc3545; color: white; border: none; padding: 6px 12px; cursor: pointer; border-radius: 4px; font-weight: bold;">
+                    Cerrar Sesión ❌
+                </button>
+            </form>
+        </div>
+
+        <div sec:authorize="!isAuthenticated()">
+            <a th:href="@{/login}" style="color: #28a745; text-decoration: none; font-weight: bold; background-color: white; padding: 6px 12px; border-radius: 4px;">
+                Iniciar Sesión 🔑
+            </a>
+        </div>
+
     </div>
 </nav>
 
@@ -29,13 +50,13 @@
     <div class="grid-productos">
         <div class="producto-card" th:each="p : ${productos}">
 
-            <img class="producto-imagen" src="https://images.unsplash.com/photo-1579758629938-03607ccdbaba?q=80&w=300&auto=format&fit=crop" alt="Suplemento">
+            <img class="producto-imagen" th:src="@{/css/images/{img}(img=${p.imagen})}" alt="Suplemento">
 
             <div class="producto-info">
                 <h3 class="producto-nombre" th:text="${p.nombre}">Nombre del Producto</h3>
                 <div class="producto-precio" th:text="'$' + ${p.precio}">$0.00</div>
 
-                <form action="/carrito/agregar" method="post" class="form-compra">
+                <form th:action="@{/tienda/carrito/agregar}" method="post" class="form-compra">
 
                     <div class="fila-cantidad">
                         <label>Cantidad:</label>
@@ -48,7 +69,8 @@
                 </form>
             </div>
 
-        </div> </div>
+        </div>
+    </div>
 </main>
 
 <footer>

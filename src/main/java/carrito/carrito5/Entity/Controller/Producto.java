@@ -17,6 +17,7 @@ public class Producto {
 
     private String nombre;
     private double precio;
+    private String imagen;
     @ManyToOne
 
     private Categoria categoria;

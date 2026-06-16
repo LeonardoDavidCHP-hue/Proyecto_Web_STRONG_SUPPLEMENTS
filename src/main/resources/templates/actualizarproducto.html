@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Modificar Producto</title>
+    <link rel="stylesheet" th:href="@{/css/mantenimiento.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav>
+    <div class="logo">
+        <img th:src="@{/css/images2/logo.png}" alt="Logo de la Tienda">
+    </div>
+    <div class="nav-links">
+        <a th:href="@{/}">Inicio</a>
+        <a th:href="@{/tienda}">Productos</a>
+        <a th:href="@{/productos}" sec:authorize="hasRole('ADMIN')">Mantenimiento</a>
+        <a th:href="@{/tienda/carrito}">Ver Carrito 🛒</a>
+    </div>
+</nav>
+
+<main class="contenedor-mantenimiento">
+    <h1>Modificar Producto</h1>
+
+    <form th:action="@{/productos/actualizar/{id}(id=${id})}"
+          method="post"
+          enctype="multipart/form-data"
+          th:object="${producto}">
+
+        <input type="hidden" name="id" th:value="${id}" />
+
+        <div class="form-grupo">
+            <label>Nombre del Producto:</label>
+            <input type="text" th:field="*{nombre}" class="form-control" required>
+        </div>
+
+        <div class="form-grupo">
+            <label>Precio ($):</label>
+            <input type="number" step="0.01" th:field="*{precio}" class="form-control" required>
+        </div>
+
+        <div class="form-grupo">
+            <label>Categoría:</label>
+            <select th:field="*{idCategoria}" class="form-control">
+                <option th:each="c : ${categorias}"
+                        th:value="${c.id}"
+                        th:text="${c.categoria}"
+                        th:selected="${c.id == producto.idCategoria}">
+                </option>
+            </select>
+        </div>
+
+        <div class="form-grupo">
+            <label>Marca:</label>
+            <select th:field="*{idMarca}" class="form-control">
+                <option th:each="m : ${marcas}"
+                        th:value="${m.id}"
+                        th:text="${m.marca}"
+                        th:selected="${m.id == producto.idMarca}">
+                </option>
+            </select>
+        </div>
+
+        <div class="form-grupo">
+            <label>Nueva Imagen (Opcional):</label>
+            <input type="file" name="imagen" class="form-control">
+            <small style="color: #666;">Deja este campo vacío si no deseas cambiar la imagen actual.</small>
+        </div>
+
+        <div style="display: flex; gap: 15px;">
+            <button type="submit" class="btn-guardar" style="background-color: #ffc107; color: #212529;">
+                Actualizar Producto
+            </button>
+            <a th:href="@{/productos}" class="btn-guardar" style="background-color: #6c757d; text-align: center; text-decoration: none;">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</main>
+
+<footer>
+    <p>&copy; 2026 Suplementos FitStore - Proyecto Académico. Todos los derechos reservados.</p>
+</footer>
+
+</body>
+</html>

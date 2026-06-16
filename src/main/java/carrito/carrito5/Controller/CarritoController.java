@@ -6,20 +6,19 @@ import carrito.carrito5.Entity.Controller.Cliente;
 import carrito.carrito5.Entity.Controller.Producto;
 import carrito.carrito5.Repository.ClienteRepository;
 import carrito.carrito5.Repository.ProductoRepository;
-import carrito.carrito5.Repository.VentaRepository;
 import carrito.carrito5.Service.VentasService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Controller
+@RequestMapping("/tienda")
 public class CarritoController {
 
     @Autowired
@@ -29,19 +28,14 @@ public class CarritoController {
     private ClienteRepository clienteRepository;
 
     @Autowired
-
     private VentasService ventaService;
 
-
-
-    // 🟢 VER PRODUCTOS
-    @GetMapping("/")
+    @GetMapping
     public String productos(Model model) {
         model.addAttribute("productos", productoRepository.findAll());
         return "productos";
     }
 
-    // 🟡 AGREGAR AL CARRITO (POST)
     @PostMapping("/carrito/agregar")
     public String agregar(@ModelAttribute CarritoDto dto,
                           HttpSession session) {
@@ -56,18 +50,18 @@ public class CarritoController {
             carrito = new ArrayList<>();
         }
 
-        boolean existe = false ;
+        boolean existe = false;
 
-        for (CarritoItem carro : carrito)
-            if(carro.getProductoId().equals(p.getId())){
-
-                carro.setCantidad(carro.getCantidad()+dto.getCantidad());
-
-                existe=true;
+        for (CarritoItem carro : carrito) {
+            if (carro.getProductoId().equals(p.getId())) {
+                carro.setCantidad(carro.getCantidad() + dto.getCantidad());
+                carro.setSubtotal(carro.getPrecio() * carro.getCantidad());
+                existe = true;
                 break;
             }
-        if (!existe) {
+        }
 
+        if (!existe) {
             carrito.add(new CarritoItem(
                     p.getId(),
                     p.getNombre(),
@@ -76,13 +70,11 @@ public class CarritoController {
             ));
         }
 
-
         session.setAttribute("carrito", carrito);
 
-        return "redirect:/";
+        return "redirect:/tienda";
     }
 
-    // 🟢 VER CARRITO (GET)
     @GetMapping("/carrito")
     public String verCarrito(HttpSession session, Model model) {
 
@@ -101,24 +93,29 @@ public class CarritoController {
         return "carrito";
     }
 
-    // 🔴 COMPRAR (POST)
     @PostMapping("/carrito/comprar")
-    public String comprar(HttpSession session) {
+    public String comprar(HttpSession session ,Authentication aut) {
 
         List<CarritoItem> carrito =
                 (List<CarritoItem>) session.getAttribute("carrito");
 
         if (carrito == null || carrito.isEmpty()) {
-            return "redirect:/carrito";
+            return "redirect:/tienda/carrito";
         }
 
-        Cliente cliente = clienteRepository.findById(1L).orElseThrow();
-        // (demo sin login)
+        if(aut==null|| !aut.isAuthenticated()){
+            return "redirect:/login";
+        }
+        String user=aut.getName();
+
+
+
+        Cliente cliente = clienteRepository.findBynombre(user).orElseThrow(()->new RuntimeException("ClienTE nO Enctrado"));
 
         ventaService.guardarVenta(cliente, carrito);
 
         session.removeAttribute("carrito");
 
-        return "redirect:/";
+        return "redirect:/tienda";
     }
 }

@@ -1,0 +1,119 @@
+/* ==========================================
+   ESTILOS PARA EL MANTENIMIENTO DE PRODUCTOS
+   ========================================== */
+
+.encabezado-mantenimiento {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.btn-agregar-nuevo {
+    background-color: #28a745;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.btn-agregar-nuevo:hover {
+    background-color: #218838;
+}
+
+/* Contenedor responsivo para la tabla */
+.contenedor-tabla {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 40px;
+}
+
+.tabla-mantenimiento {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-family: sans-serif;
+}
+
+.tabla-mantenimiento thead tr {
+    background-color: #343a40; /* Gris oscuro para el backend/mantenimiento */
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.tabla-mantenimiento th,
+.tabla-mantenimiento td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #dddddd;
+    vertical-align: middle;
+}
+
+.tabla-mantenimiento tbody tr:hover {
+    background-color: #f8f9fa; /* Efecto hover en las filas */
+}
+
+.producto-destacado {
+    font-weight: 600;
+    color: #333;
+}
+
+.tabla-img {
+    width: 45px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+/* Acciones y Botones */
+.texto-centro {
+    text-align: center;
+}
+
+.acciones-celda {
+    width: 200px;
+}
+
+.grupo-acciones {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.btn-accion {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn-accion:active {
+    transform: scale(0.95);
+}
+
+.btn-editar {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.btn-editar:hover {
+    background-color: #e0a800;
+}
+
+.btn-eliminar {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn-eliminar:hover {
+    background-color: #bd2130;
+}

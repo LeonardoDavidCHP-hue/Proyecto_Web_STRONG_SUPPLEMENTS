@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Mantenimiento de Productos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/producto.css}">
+</head>
+<body>
+
+<nav>
+    <div class="logo">
+        <img th:src="@{/css/images2/logo.png}" alt="Logo de la Tienda">
+    </div>
+    <div class="nav-links">
+        <a th:href="@{/}">Inicio</a>
+        <a th:href="@{/tienda}">Productos</a>
+        <a th:href="@{/productos}" sec:authorize="hasRole('ADMIN')">Mantenimiento</a>
+        <a th:href="@{/tienda/carrito}">Ver Carrito 🛒</a>
+    </div>
+</nav>
+
+<header class="portada">
+    <h1>Panel de Mantenimiento</h1>
+    <p>Administra el inventario, actualiza precios o elimina productos del sistema.</p>
+</header>
+
+<main class="contenedor-principal">
+
+    <div class="encabezado-mantenimiento">
+        <h2>Listado de Productos</h2>
+        <a th:href="@{/productos/nuevo}" class="btn-agregar-nuevo">+ Nuevo Producto</a>
+    </div>
+
+    <div class="contenedor-tabla">
+        <table class="tabla-mantenimiento">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Categoría</th>
+                <th>Marca</th>
+                <th class="texto-centro">Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${productos}">
+                <td th:text="${p.id}">1</td>
+                <td>
+                    <img th:src="@{/css/images/{img}(img=${p.imagen})}" alt="Miniatura" class="tabla-img">
+                </td>
+                <td th:text="${p.nombre}" class="producto-destacado">Nombre del Producto</td>
+                <td th:text="'$' + ${p.precio}">$0.00</td>
+                <td th:text="${p.categoria?.categoria}">Categoría</td>
+                <td th:text="${p.marca?.marca}">Marca</td>
+                <td class="acciones-celda">
+                    <div class="grupo-acciones">
+                        <a th:href="@{/productos/editar/{id}(id=${p.id})}" class="btn-accion btn-editar">
+                            ✏️ Editar
+                        </a>
+                        <a th:href="@{/productos/eliminar/{id}(id=${p.id})}" class="btn-accion btn-eliminar"
+                           onclick="return confirm('¿Estás seguro de que deseas eliminar este producto?');">
+                            🗑️ Eliminar
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(productos)}">
+                <td colspan="7" style="text-align: center;">No hay productos registrados en la base de datos.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 Suplementos FitStore - Proyecto Académico. Todos los derechos reservados.</p>
+</footer>
+
+</body>
+</html>

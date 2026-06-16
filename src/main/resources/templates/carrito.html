@@ -1,25 +1,24 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Tu Carrito de Compras</title>
     <link rel="stylesheet" th:href="@{/css/carrito.css}">
 </head>
 <body>
 
-<!-- 1. BLOQUE NAV (MENÚ DE NAVEGACIÓN - IDÉNTICO) -->
 <nav>
     <div class="logo">
-        <img th:src="@{/css/images/logo.png}" alt="Logo de la Tienda">
+        <img th:src="@{/css/images2/logo.png}" alt="Logo de la Tienda">
     </div>
     <div class="nav-links">
         <a th:href="@{/}">Inicio</a>
-        <a href="/productos">Productos</a>
-        <a href="@{/carrito}">Ver Carrito 🛒</a>
+        <a th:href="@{/tienda}">Productos</a>
+        <a th:href="@{/productos}" sec:authorize="hasRole('ADMIN')">Mantenimiento</a>
+        <a th:href="@{/tienda/carrito}">Ver Carrito 🛒</a>
     </div>
 </nav>
 
-<!-- 2. CONTENIDO PRINCIPAL DEL CARRITO -->
 <main class="contenedor-carrito">
     <h1>Tu Carrito de Compras</h1>
 
@@ -33,7 +32,6 @@
         </tr>
         </thead>
         <tbody>
-        <!-- Bucle dinámico de Thymeleaf para tus productos en el carrito -->
         <tr th:each="c : ${carrito}">
             <td th:text="${c.nombre}" style="font-weight: bold;">Nombre del producto</td>
             <td th:text="${c.cantidad}">1</td>
@@ -43,22 +41,19 @@
         </tbody>
     </table>
 
-    <!-- 3. DETALLE DE PAGO Y ACCIÓN -->
     <div class="resumen-compra">
         <div class="total-contenedor">
             Total a pagar: <span class="total-monto" th:text="'$' + ${total}">$0.00</span>
         </div>
 
-        <!-- Tu formulario de procesamiento de compra -->
-        <form action="/carrito/comprar" method="post">
+        <form th:action="@{/tienda/carrito/comprar}" method="post">
             <button type="submit" class="btn-comprar">Proceder al Pago</button>
         </form>
 
-        <a href="/productos" class="seguir-comprando">← Seguir comprando suplementos</a>
+        <a th:href="@{/tienda}" class="seguir-comprando">← Seguir comprando suplementos</a>
     </div>
 </main>
 
-<!-- 4. BLOQUE FOOTER (PIE DE PÁGINA) -->
 <footer>
     <p>&copy; 2026 Suplementos FitStore - Proyecto Académico. Todos los derechos reservados.</p>
 </footer>
