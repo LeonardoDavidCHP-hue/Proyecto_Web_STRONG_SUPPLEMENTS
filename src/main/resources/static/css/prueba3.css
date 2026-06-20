@@ -1,0 +1,401 @@
+/* ==========================================================================
+   🛒 ESTILOS EXCLUSIVOS - CARRITO DE COMPRAS (APPLE STYLE)
+   ========================================================================== */
+
+.main-content-carrito {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 24px;
+}
+
+.carrito-header {
+    margin-bottom: 35px;
+}
+
+.carrito-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #1d1d1f;
+    margin-bottom: 6px;
+}
+
+.carrito-subtitulo {
+    color: #6e6e73;
+    font-size: 15px;
+}
+
+/* Distribución en Grid Inteligente */
+.grid-carrito {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 30px;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .grid-carrito {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Estilos de la Tabla */
+.contenedor-tabla-carrito {
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e5e5ea;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.02);
+    overflow: hidden;
+}
+
+.tabla-carrito {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.tabla-carrito th {
+    background-color: #f5f5f7;
+    color: #6e6e73;
+    font-weight: 600;
+    padding: 16px 20px;
+    font-size: 13px;
+    border-bottom: 1px solid #e5e5ea;
+}
+
+.tabla-carrito td {
+    padding: 20px;
+    border-bottom: 1px solid #f5f5f7;
+    color: #1d1d1f;
+    vertical-align: middle;
+}
+
+.tabla-carrito tr:last-child td {
+    border-bottom: none;
+}
+
+/* Alineaciones Fijas */
+.texto-centro { text-align: center; }
+.texto-derecha { text-align: right; }
+
+/* Detalles de las Celdas */
+.producto-celda-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.mini-avatar-producto {
+    width: 36px;
+    height: 36px;
+    background-color: #f5f5f7;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.producto-nombre-carrito {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.cantidad-celda {
+    font-weight: 600;
+    background-color: #f5f5f7;
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-top: 14px;
+}
+
+.precio-unitario {
+    color: #6e6e73;
+}
+
+.col-subtotal {
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.carrito-vacio {
+    text-align: center;
+    color: #6e6e73;
+    padding: 50px !important;
+    font-size: 15px;
+}
+
+/* 🧾 TARJETA DE RESUMEN LATERAL */
+.resumen-compra-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e5ea;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.02);
+}
+
+.resumen-compra-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1d1d1f;
+    margin-bottom: 15px;
+}
+
+.divisor-resumen {
+    border: 0;
+    border-top: 1px solid #e5e5ea;
+    margin-bottom: 16px;
+}
+
+.fila-resumen {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #6e6e73;
+    margin-bottom: 12px;
+}
+
+.total-fila {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px dashed #e5e5ea;
+    color: #1d1d1f;
+}
+
+.total-fila span {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.total-monto {
+    font-size: 24px;
+    font-weight: 700;
+    color: #28a745;
+}
+
+/* Botones de Acción */
+.form-pagar {
+    margin: 20px 0 12px 0;
+}
+
+.btn-comprar {
+    width: 100%;
+    background-color: #1d1d1f;
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s, opacity 0.15s;
+}
+
+.btn-comprar:hover:not(:disabled) {
+    background-color: #000000;
+}
+
+.btn-comprar:disabled {
+    background-color: #e5e5ea;
+    color: #a1a1a6;
+    cursor: not-allowed;
+}
+
+.seguir-comprando {
+    display: block;
+    text-align: center;
+    font-size: 13px;
+    color: #28a745;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.15s;
+}
+
+.seguir-comprando:hover {
+    color: #218838;
+}
+
+/* Highlight indicador activo de la barra superior */
+.activo-carrito {
+    background-color: rgba(40, 167, 69, 0.15) !important;
+    border-color: rgba(40, 167, 69, 0.3) !important;
+    color: #28a745 !important;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.btn-dropdown {
+    background: none;
+    border: none;
+    color: #a1a1a6;
+    font-family: var(--font-stack);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s ease;
+}
+
+.btn-dropdown:hover {
+    color: #ffffff;
+}
+
+/* Indicador de flecha animado */
+.arrow-indicator {
+    font-size: 10px;
+    color: var(--text-muted);
+    transition: transform 0.2s ease;
+}
+
+/* Menú desplegable estilo flotante Apple */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(22, 22, 26, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    min-width: 180px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    z-index: 1001;
+    padding: 8px 0;
+    margin-top: 12px;
+}
+
+/* Enlaces internos del dropdown */
+.dropdown-menu a {
+    color: #a1a1a6 !important;
+    padding: 10px 18px;
+    text-decoration: none;
+    display: block;
+    font-size: 13.5px;
+    font-weight: 500;
+    text-align: left;
+    transition: all 0.2s ease;
+}
+
+.dropdown-menu a:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #ffffff !important;
+}
+
+/* Clase dinámica activada por JavaScript */
+.dropdown-menu.mostrar {
+    display: block;
+    animation: unificarDespliegue 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* ==========================================================================
+   📄 BOTÓN FACTURA PDF PREMIUM
+   ========================================================================== */
+.btn-pdf {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #e74c3c;
+    color: #ffffff !important;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+    box-shadow: 0 2px 6px rgba(231, 76, 60, 0.2);
+}
+
+/* ==========================================================================
+   📊 DISEÑO DE TABLA PREMIUM (VENTAS / MANTENIMIENTO)
+   ========================================================================== */
+
+/* Contenedor tipo tarjeta flotante */
+.contenedor-tabla {
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e5e5ea;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.02);
+    overflow: hidden;
+    margin-top: 24px;
+    width: 100%;
+}
+
+/* Estructura base de la tabla */
+.tabla-mantenimiento {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+}
+
+/* Cabecera de la tabla */
+.tabla-mantenimiento th {
+    background-color: #f5f5f7;
+    color: #6e6e73;
+    font-weight: 600;
+    padding: 16px 24px;
+    font-size: 13px;
+    text-align: left;
+    border-bottom: 1px solid #e5e5ea;
+}
+
+/* Alineaciones específicas para las cabeceras */
+.tabla-mantenimiento th.texto-centro {
+    text-align: center;
+}
+
+/* Celdas del cuerpo */
+.tabla-mantenimiento td {
+    padding: 18px 24px;
+    border-bottom: 1px solid #f5f5f7;
+    color: #1d1d1f;
+    vertical-align: middle;
+}
+
+/* Efecto Hover en las filas */
+.tabla-mantenimiento tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.tabla-mantenimiento tbody tr:hover {
+    background-color: rgba(245, 245, 247, 0.5);
+}
+
+/* Quitar borde a la última fila */
+.tabla-mantenimiento tr:last-child td {
+    border-bottom: none;
+}
+
+/* Estilos de realce para las celdas */
+.id-celda {
+    font-weight: 600;
+    color: #86868b;
+}
+
+.producto-destacado {
+    font-weight: 600;
+    color: #1d1d1f;
+}
+
+.tabla-vacia {
+    text-align: center;
+    color: #6e6e73;
+    padding: 40px !important;
+    font-size: 15px;
+}
+
+/* Forzar centrado de la celda de acciones */
+.acciones-celda.texto-centro {
+    text-align: center !important;
+}

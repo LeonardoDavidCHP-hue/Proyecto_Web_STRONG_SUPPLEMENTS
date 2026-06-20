@@ -6,11 +6,13 @@ import carrito.carrito5.Entity.Cliente;
 import carrito.carrito5.Entity.Producto;
 import carrito.carrito5.Repository.ClienteRepository;
 import carrito.carrito5.Repository.ProductoRepository;
+import carrito.carrito5.Service.MarcaService;
 import carrito.carrito5.Service.ProductoService;
 import carrito.carrito5.Service.VentasService;
 
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -32,9 +34,28 @@ public class CarritoController {
     @Autowired
     private VentasService ventaService;
 
+    @Autowired
+    private MarcaService marcaService;
+
     @GetMapping
-    public String productos(Model model) {
-        model.addAttribute("productos", productoService.listar());
+    public String productos(@RequestParam(required = false) String nombre ,
+                            @RequestParam(required = false) Long marcaId,
+                            @RequestParam(defaultValue = "0") int page, Model model) {
+
+        Page<Producto> productos=productoService.listarprpductospage(nombre,marcaId,page);
+
+        model.addAttribute("productos", productos);
+        model.addAttribute(
+                "marcas",marcaService.listar());
+
+
+        model.addAttribute(
+                "nombre",
+                nombre);
+
+        model.addAttribute(
+                "marcaId",
+                marcaId);
         return "productos";
     }
 

@@ -9,6 +9,9 @@ import carrito.carrito5.Repository.MarcaRepository;
 import carrito.carrito5.Repository.ProductoRepository;
 import carrito.carrito5.Service.ProductoService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.io.File;
@@ -128,5 +131,25 @@ public class ProductoServiceimpl implements ProductoService {
         }
 
         productoRepository.deleteById(id);
+    }
+
+    @Override
+    public Page<Producto> listarprpductospage(String nombre, Long MarcaId, int pag) {
+        Pageable pageable1= PageRequest.of(pag,8);
+
+        if(MarcaId!=null){
+            return productoRepository.findByMarcaId(MarcaId,pageable1);
+        }
+
+        // Solo nombre
+        if (nombre != null &&
+                !nombre.isBlank()) {
+
+            return productoRepository
+                    .findByNombreContaining(
+                            nombre,
+                            pageable1);
+        }
+        return productoRepository.findAll(pageable1);
     }
 }

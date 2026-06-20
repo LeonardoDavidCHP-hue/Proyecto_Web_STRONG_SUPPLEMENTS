@@ -16,14 +16,17 @@ public class AuthController {
 
     @Autowired
     private UsuarioService usuarioService;
-
+   @GetMapping("/")
+   public String raiz(){
+       return "redirect:/login";
+   }
     // 🔑 Mostrar la pantalla de Login
     @GetMapping("/login")
     public String mostrarLogin() {
         return "login";
     }
 
-    // 📝 Mostrar la pantalla de Registro (Corregido con defaultValue)
+    // 📝 Mostrar la pantalla de Registro
     @GetMapping("/registro")
     public String mostrarRegistro(Model model,
                                   @RequestParam(value = "error", required = false, defaultValue = "") String error) {

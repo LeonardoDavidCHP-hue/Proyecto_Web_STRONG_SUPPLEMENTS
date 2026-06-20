@@ -2,80 +2,164 @@
 <html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Suplementos FitStore</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/prueba1.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<nav>
-    <div class="logo">
-        <img th:src="@{/css/images2/logo.png}" alt="Logo de la Tienda">
-    </div>
-    <div class="nav-links">
-        <a th:href="@{/tienda}">Inicio</a>
-        <a th:href="@{/tienda}">Productos</a>
-        <a th:href="@{/productos}" sec:authorize="hasRole('ADMIN')">Mantenimiento</a>
-        <a th:href="@{/tienda/carrito}">Ver Carrito 🛒</a>
-    </div>
+<div id="toast" class="toast-notification"></div>
 
-    <div class="auth-section" style="display: flex; align-items: center; gap: 15px; margin-left: auto;">
-
-        <div sec:authorize="isAuthenticated()" style="color: white; display: flex; align-items: center; gap: 10px;">
-            <span>Hola, <strong sec:authentication="name">Usuario</strong>!</span>
-
-            <form th:action="@{/logout}" method="post" style="margin: 0;">
-                <button type="submit" style="background-color: #dc3545; color: white; border: none; padding: 6px 12px; cursor: pointer; border-radius: 4px; font-weight: bold;">
-                    Cerrar Sesión ❌
-                </button>
-            </form>
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <img th:src="@{/css/images2/logo6.png}" alt="Logo de la Tienda">
         </div>
 
-        <div sec:authorize="!isAuthenticated()">
-            <a th:href="@{/login}" style="color: #28a745; text-decoration: none; font-weight: bold; background-color: white; padding: 6px 12px; border-radius: 4px;">
-                Iniciar Sesión 🔑
+        <div class="nav-links">
+            <a th:href="@{/tienda}" class="nav-link activo">Inicio</a>
+            <a th:href="@{/tienda}" class="nav-link">Productos</a>
+            <a th:href="@{/productos}" class="nav-link admin-link" sec:authorize="hasRole('ADMIN')">⚙️ Mantenimiento</a>
+            <a th:href="@{/mis-compras}" class="nav-link admin-link" sec:authorize="hasRole('ADMIN')">📊 Ventas</a>
+        </div>
+
+        <div class="nav-actions">
+            <a th:href="@{/tienda/carrito}" class="btn-carrito">
+                <span>Ver Carrito</span>
+                <span class="icon-cart">🛒</span>
             </a>
-        </div>
 
+            <div class="auth-wrapper">
+                <div sec:authorize="isAuthenticated()" class="user-logged">
+                    <span class="welcome-text">Hola, <strong sec:authentication="name">Usuario</strong>!</span>
+                    <form th:action="@{/logout}" method="post" class="form-logout">
+                        <button type="submit" class="btn-logout">Cerrar Sesión ❌</button>
+                    </form>
+                </div>
+
+                <div sec:authorize="!isAuthenticated()">
+                    <a th:href="@{/login}" class="btn-login">Iniciar Sesión 🔑</a>
+                </div>
+            </div>
+        </div>
     </div>
 </nav>
 
-<header class="portada">
-    <h1>Potencia Tu Rendimiento</h1>
-    <p>Los mejores suplementos importados para alcanzar tus metas.</p>
+<header class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <span class="hero-tag">Premium Quality</span>
+        <h1>Potencia Tu Rendimiento</h1>
+        <p>Los mejores suplementos importados para alcanzar tus metas.</p>
+    </div>
 </header>
 
-<main class="contenedor-principal">
-    <h2>Nuestros Productos</h2>
+<main class="main-content">
+    <div class="section-header">
+        <h2>Nuestros Productos</h2>
+    </div>
+
+    <div class="filter-container">
+        <form id="filtroForm" th:action="@{/tienda}" method="get" class="form-filtro">
+            <div class="select-wrapper">
+                <select name="marcaId" onchange="this.form.submit()" class="select-premium">
+                    <option value="">Todas las marcas</option>
+                    <option th:each="m : ${marcas}"
+                            th:value="${m.id}"
+                            th:text="${m.marca}"
+                            th:selected="${marcaId != null and marcaId == m.id}">
+                    </option>
+                </select>
+            </div>
+        </form>
+    </div>
 
     <div class="grid-productos">
-        <div class="producto-card" th:each="p : ${productos}">
-
-            <img class="producto-imagen" th:src="@{/css/images/{img}(img=${p.imagen})}" alt="Suplemento">
+        <div class="producto-card" th:each="p : ${productos.content}">
+            <div class="badge-premium">Importado</div>
+            <div class="image-wrapper">
+                <img class="producto-imagen" th:src="@{/css/images/{img}(img=${p.imagen})}" alt="Suplemento">
+            </div>
 
             <div class="producto-info">
-                <h3 class="producto-nombre" th:text="${p.nombre}">Nombre del Producto</h3>
-                <div class="producto-precio" th:text="'$' + ${p.precio}">$0.00</div>
+                <div class="meta-info">
+                    <h3 class="producto-nombre" th:text="${p.nombre}">Nombre del Producto</h3>
+                </div>
 
-                <form th:action="@{/tienda/carrito/agregar}" method="post" class="form-compra">
+                <div class="compra-action-area">
+                    <div class="producto-precio" th:text="'$' + ${p.precio}">$0.00</div>
 
-                    <div class="fila-cantidad">
-                        <label>Cantidad:</label>
-                        <input class="input-cantidad" type="number" name="cantidad" value="1" min="1"/>
-                    </div>
+                    <form th:action="@{/tienda/carrito/agregar}" method="post" class="form-compra">
+                        <div class="fila-cantidad">
+                            <label>Cant:</label>
+                            <input class="input-cantidad" type="number" name="cantidad" value="1" min="1"/>
+                        </div>
 
-                    <input type="hidden" name="productoId" th:value="${p.id}"/>
-
-                    <button type="submit" class="btn-agregar">Agregar al carrito</button>
-                </form>
+                        <input type="hidden" name="productoId" th:value="${p.id}"/>
+                        <button type="submit" class="btn-agregar">Agregar al carrito</button>
+                    </form>
+                </div>
             </div>
+        </div>
+    </div>
+
+    <div class="pagination-container" th:if="${productos.totalPages > 1}">
+        <div class="pagination">
+
+            <a th:if="${productos.hasPrevious()}"
+               th:href="@{/tienda(page=${productos.number-1}, nombre=${nombre}, marcaId=${marcaId})}"
+               class="page-link page-arrow">&laquo; Anterior</a>
+
+            <span class="page-info">
+                Página <strong th:text="${productos.number + 1}">1</strong> de <span th:text="${productos.totalPages}">1</span>
+            </span>
+
+            <a th:if="${productos.hasNext()}"
+               th:href="@{/tienda(page=${productos.number+1}, nombre=${nombre}, marcaId=${marcaId})}"
+               class="page-link page-arrow">Siguiente &raquo;</a>
 
         </div>
     </div>
 </main>
 
-<footer>
-    <p>&copy; 2026 Suplementos FitStore - Proyecto Académico. Todos los derechos reservados.</p>
+<footer class="site-footer">
+    <div class="footer-content">
+        <p>&copy; 2026 Suplementos FitStore - Proyecto Académico. Todos los derechos reservados.</p>
+    </div>
 </footer>
 
+<script >
+    document.querySelectorAll('.form-compra').forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+
+            fetch(this.action, {
+                method: 'POST',
+                body: formData
+            })
+                .then(response => {
+                    if (response.ok) {
+                        // Si tu controlador devuelve JSON maneja los datos aquí,
+                        // si no, lanzamos un aviso básico usando el Toast.
+                        mostrarToast("💪 Producto añadido al carrito correctamente.");
+                    }
+                })
+                .catch(err => console.error("Error procesando el carrito: ", err));
+        });
+    });
+
+    function mostrarToast(mensaje) {
+        const toast = document.getElementById('toast');
+        toast.innerText = mensaje;
+        toast.classList.add('mostrar');
+        setTimeout(() => {
+            toast.classList.remove('mostrar');
+        }, 3000);
+    }
+</script>
 </body>
 </html>

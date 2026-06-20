@@ -2,61 +2,129 @@
 <html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tu Carrito de Compras</title>
-    <link rel="stylesheet" th:href="@{/css/carrito.css}">
+    <link rel="stylesheet" th:href="@{/css/prueba1.css}">
+    <link rel="stylesheet" th:href="@{/css/prueba3.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<nav>
-    <div class="logo">
-        <img th:src="@{/css/images2/logo.png}" alt="Logo de la Tienda">
-    </div>
-    <div class="nav-links">
-        <a th:href="@{/tienda}">Inicio</a>
-        <a th:href="@{/tienda}">Productos</a>
-        <a th:href="@{/productos}" sec:authorize="hasRole('ADMIN')">Mantenimiento</a>
-        <a th:href="@{/tienda/carrito}">Ver Carrito 🛒</a>
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <img th:src="@{/css/images2/logo6.png}" alt="Logo de la Tienda">
+        </div>
+        <div class="nav-links">
+            <a th:href="@{/tienda}" class="nav-link">Inicio</a>
+            <a th:href="@{/tienda}" class="nav-link">Productos</a>
+
+            <div class="dropdown" sec:authorize="hasRole('ADMIN')">
+                <button type="button" class="btn-dropdown nav-link" onclick="toggleDropdown(event)">
+                    Mantenimiento <span class="arrow-indicator">▾</span>
+                </button>
+                <div id="dropdownMantenimiento" class="dropdown-menu">
+                    <a th:href="@{/productos}">📦 Productos</a>
+                    <a th:href="@{/categorias}">🏷️ Categorías</a>
+                    <a th:href="@{/marcas}">🔥 Marcas</a>
+                </div>
+            </div>
+
+            <a th:href="@{/mis-compras}" class="nav-link admin-link" sec:authorize="hasRole('ADMIN')">📊 Ventas</a>
+        </div>
+
+        <div class="nav-actions">
+            <a th:href="@{/tienda/carrito}" class="btn-carrito activo-carrito">
+                <span>Ver Carrito</span>
+                <span class="icon-cart">🛒</span>
+            </a>
+        </div>
     </div>
 </nav>
 
-<main class="contenedor-carrito">
-    <h1>Tu Carrito de Compras</h1>
+<main class="main-content-carrito">
+    <div class="carrito-header">
+        <h1>Tu Carrito de Compras</h1>
+        <p class="carrito-subtitulo">Revisa tus suplementos antes de proceder con la orden de compra.</p>
+    </div>
 
-    <table>
-        <thead>
-        <tr>
-            <th>Producto</th>
-            <th>Cantidad</th>
-            <th>Precio Unitario</th>
-            <th>Subtotal</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="c : ${carrito}">
-            <td th:text="${c.nombre}" style="font-weight: bold;">Nombre del producto</td>
-            <td th:text="${c.cantidad}">1</td>
-            <td th:text="'$' + ${c.precio}">$0.00</td>
-            <td th:text="'$' + ${c.subtotal}" class="col-subtotal">$0.00</td>
-        </tr>
-        </tbody>
-    </table>
-
-    <div class="resumen-compra">
-        <div class="total-contenedor">
-            Total a pagar: <span class="total-monto" th:text="'$' + ${total}">$0.00</span>
+    <div class="grid-carrito">
+        <div class="contenedor-tabla-carrito">
+            <table class="tabla-carrito">
+                <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th class="texto-centro">Cantidad</th>
+                    <th class="texto-derecha">Precio Unitario</th>
+                    <th class="texto-derecha">Subtotal</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="c : ${carrito}">
+                    <td class="producto-celda-info">
+                        <div class="mini-avatar-producto">💪</div>
+                        <span th:text="${c.nombre}" class="producto-nombre-carrito">Nombre del producto</span>
+                    </td>
+                    <td th:text="${c.cantidad}" class="cantidad-badge">1</td>
+                    <td th:text="'$' + ${c.precio}" class="texto-derecha precio-unitario">$0.00</td>
+                    <td th:text="'$' + ${c.subtotal}" class="texto-derecha col-subtotal">$0.00</td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(carrito)}">
+                    <td colspan="4" class="carrito-vacio">Tu carrito está vacío actualmente.</td>
+                </tr>
+                </tbody>
+            </table>
         </div>
 
-        <form th:action="@{/tienda/carrito/comprar}" method="post">
-            <button type="submit" class="btn-comprar">Proceder al Pago</button>
-        </form>
+        <div class="resumen-compra-card">
+            <h3>Resumen de Orden</h3>
+            <hr class="divisor-resumen">
 
-        <a th:href="@{/tienda}" class="seguir-comprando">← Seguir comprando suplementos</a>
+            <div class="fila-resumen">
+                <span>Productos seleccionados:</span>
+                <strong th:text="${#lists.size(carrito)}">0</strong>
+            </div>
+
+            <div class="fila-resumen total-fila">
+                <span>Total a pagar:</span>
+                <span class="total-monto" th:text="'$' + ${total}">$0.00</span>
+            </div>
+
+            <form th:action="@{/tienda/carrito/comprar}" method="post" class="form-pagar">
+                <button type="submit" class="btn-comprar" th:disabled="${#lists.isEmpty(carrito)}">
+                    Proceder al Pago 💳
+                </button>
+            </form>
+
+            <a th:href="@{/tienda}" class="seguir-comprando">← Seguir comprando</a>
+        </div>
     </div>
 </main>
 
-<footer>
-    <p>&copy; 2026 Suplementos FitStore - Proyecto Académico. Todos los derechos reservados.</p>
+<footer class="site-footer">
+    <div class="footer-content">
+        <p>&copy; 2026 Suplementos FitStore - Proyecto Académico. Todos los derechos reservados.</p>
+    </div>
 </footer>
 
+<script>
+    function toggleDropdown(event) {
+        event.stopPropagation();
+        document.getElementById("dropdownMantenimiento").classList.toggle("mostrar");
+    }
+
+    window.onclick = function(event) {
+        if (!event.target.matches('.btn-dropdown')) {
+            const dropdowns = document.getElementsByClassName("dropdown-menu");
+            for (let i = 0; i < dropdowns.length; i++) {
+                if (dropdowns[i].classList.contains('mostrar')) {
+                    dropdowns[i].classList.remove('mostrar');
+                }
+            }
+        }
+    }
+</script>
 </body>
 </html>

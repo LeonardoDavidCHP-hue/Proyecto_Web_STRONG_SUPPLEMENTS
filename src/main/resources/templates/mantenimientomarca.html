@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mantenimiento de Marcas</title>
+    <link rel="stylesheet" th:href="@{/css/prueba1.css}">
+    <link rel="stylesheet" th:href="@{/css/prueba2.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <img th:src="@{/css/images2/logo6.png}" alt="Logo de la Tienda">
+        </div>
+        <div class="nav-links">
+            <a th:href="@{/tienda}" class="nav-link">Inicio</a>
+            <a th:href="@{/tienda}" class="nav-link">Productos</a>
+
+            <div class="dropdown" sec:authorize="hasRole('ADMIN')">
+                <button type="button" class="btn-dropdown nav-link activo" onclick="toggleDropdown(event)">
+                    Mantenimiento <span class="arrow-indicator">▾</span>
+                </button>
+                <div id="dropdownMantenimiento" class="dropdown-menu">
+                    <a th:href="@{/productos}">📦 Productos</a>
+                    <a th:href="@{/categorias}">🏷️ Categorías</a>
+                    <a th:href="@{/marcas}">🔥 Marcas</a>
+                </div>
+            </div>
+
+            <a th:href="@{/mis-compras}" class="nav-link admin-link" sec:authorize="hasRole('ADMIN')">📊 Ventas</a>
+        </div>
+
+        <div class="nav-actions">
+            <a th:href="@{/tienda/carrito}" class="btn-carrito">
+                <span>Ver Carrito</span>
+                <span class="icon-cart">🛒</span>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<header class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <span class="hero-tag admin-tag">Brand Management</span>
+        <h1>Panel de Mantenimiento</h1>
+        <p>Administra las marcas de los fabricantes y suplementos del sistema de manera centralizada.</p>
+    </div>
+</header>
+
+<main class="main-content">
+    <div class="encabezado-mantenimiento">
+        <h2>Listado de Marcas</h2>
+        <button type="button" class="btn-agregar-nuevo" onclick="abrirModal('modalNuevo')">+ Nueva Marca</button>
+    </div>
+
+    <div class="contenedor-tabla">
+        <table class="tabla-mantenimiento">
+            <thead>
+            <tr>
+                <th style="width: 15%;">ID</th>
+                <th style="width: 55%;">Nombre de la Marca</th>
+                <th style="width: 30%;" class="texto-centro">Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="m : ${marcas}">
+                <td th:text="${m.id}" class="id-celda">1</td>
+                <td th:text="${m.marca}" class="producto-destacado">Optimum Nutrition</td>
+                <td class="acciones-celda">
+                    <div class="grupo-acciones">
+                        <button type="button" class="btn-accion btn-editar"
+                                th:data-id="${m.id}"
+                                th:data-marca="${m.marca}"
+                                onclick="prepararEditar(this)">
+                            ✏️ Editar
+                        </button>
+                        <a th:href="@{/marcas/eliminar/{id}(id=${m.id})}" class="btn-accion btn-eliminar"
+                           onclick="return confirm('¿Estás seguro de que deseas eliminar esta marca?');">
+                            🗑️ Eliminar
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(marcas)}">
+                <td colspan="3" class="tabla-vacia">No hay marcas registradas en la base de datos.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<div id="modalNuevo" class="modal">
+    <div class="modal-contenido">
+        <button class="btn-cerrar" onclick="cerrarModal('modalNuevo')">&times;</button>
+        <h2 class="modal-titulo">Registrar Marca</h2>
+        <form th:action="@{/marcas/guardar}" method="post" th:object="${marcaNueva}">
+            <div class="form-grupo">
+                <label>Nombre de la Marca</label>
+                <input type="text" th:field="*{marca}" class="form-control" placeholder="Ej. Dymatize" required>
+            </div>
+            <button type="submit" class="btn-submit btn-submit-guardar">Guardar Marca</button>
+        </form>
+    </div>
+</div>
+
+<div id="modalEditar" class="modal">
+    <div class="modal-contenido">
+        <button class="btn-cerrar" onclick="cerrarModal('modalEditar')">&times;</button>
+        <h2 class="modal-titulo">Modificar Marca</h2>
+        <form id="formEditar" method="post" th:object="${marcaEditar}">
+            <div class="form-grupo">
+                <label>Nombre de la Marca</label>
+                <input type="text" id="editMarca" th:field="*{marca}" class="form-control" required>
+            </div>
+            <div class="modal-acciones-fila">
+                <button type="submit" class="btn-submit btn-submit-actualizar">Actualizar</button>
+                <button type="button" class="btn-submit btn-submit-cancelar" onclick="cerrarModal('modalEditar')">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <div class="footer-content">
+        <p>&copy; 2026 Suplementos FitStore - Proyecto Académico. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<script>
+    function toggleDropdown(event) {
+        event.stopPropagation();
+        document.getElementById("dropdownMantenimiento").classList.toggle("mostrar");
+    }
+
+    function abrirModal(idModal) {
+        document.getElementById(idModal).classList.add('activo');
+    }
+
+    function cerrarModal(idModal) {
+        document.getElementById(idModal).classList.remove('activo');
+    }
+
+    function prepararEditar(boton) {
+        const id = boton.getAttribute('data-id');
+        const marca = boton.getAttribute('data-marca');
+
+        document.getElementById('editMarca').value = marca;
+        document.getElementById('formEditar').action = '/marcas/actualizar/' + id;
+
+        abrirModal('modalEditar');
+    }
+
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal')) {
+            event.target.classList.remove('activo');
+        }
+        if (!event.target.matches('.btn-dropdown')) {
+            const dropdowns = document.getElementsByClassName("dropdown-menu");
+            for (let i = 0; i < dropdowns.length; i++) {
+                if (dropdowns[i].classList.contains('mostrar')) {
+                    dropdowns[i].classList.remove('mostrar');
+                }
+            }
+        }
+    }
+</script>
+</body>
+</html>

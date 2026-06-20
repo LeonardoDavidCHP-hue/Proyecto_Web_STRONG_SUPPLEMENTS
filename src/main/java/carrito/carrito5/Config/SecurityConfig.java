@@ -36,7 +36,7 @@ public class SecurityConfig {
                         .requestMatchers("/", "/tienda", "/registro/**","/login").permitAll()
 
                         // Solo el usuario con rol ADMIN puede entrar al mantenimiento de productos
-                        .requestMatchers("/productos/**").hasRole("ADMIN")
+                        .requestMatchers("/productos/**","/mis-compras").hasRole("ADMIN")
 
                         // Agregar al carrito, ver el carrito y comprar requiere estar autenticado (cualquier rol)
                         .requestMatchers("/tienda/carrito/**").authenticated()

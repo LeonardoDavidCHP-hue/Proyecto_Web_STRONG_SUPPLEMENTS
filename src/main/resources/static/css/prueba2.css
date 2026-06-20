@@ -1,0 +1,409 @@
+/* ==========================================================================
+   ⚙️ ESTILOS EXCLUSIVOS - MODAL Y MANTENIMIENTO (ESTILO APPLE)
+   ========================================================================== */
+
+/* Variables locales que extienden el Core global */
+:root {
+    --modal-overlay: rgba(0, 0, 0, 0.4);
+    --table-bg: #ffffff;
+    --danger-color: #ff3b30;
+    --warning-color: #ff9500;
+}
+
+/* Modificación de Hero para Administración */
+.admin-tag {
+    background-color: rgba(230, 126, 34, 0.15) !important;
+    color: #e67e22 !important;
+}
+
+/* Encabezado del Listado */
+.encabezado-mantenimiento {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.encabezado-mantenimiento h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+}
+
+/* Botón Nuevo Producto */
+.btn-agregar-nuevo {
+    background-color: var(--text-main);
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-family: var(--font-stack);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-agregar-nuevo:hover {
+    background-color: #2c2c2e;
+}
+
+/* 🔽 SISTEMA DROPDOWN NAV (PERFECTA LEGIBILIDAD) */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.btn-dropdown {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.arrow-indicator {
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #ffffff;
+    min-width: 180px;
+    box-shadow: 0px 12px 30px rgba(0, 0, 0, 0.12);
+    border-radius: 10px;
+    z-index: 1001;
+    padding: 6px 0;
+    margin-top: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.dropdown-menu a {
+    color: #1d1d1f !important;
+    padding: 10px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    transition: background-color 0.15s ease;
+}
+
+.dropdown-menu a:hover {
+    background-color: #f5f5f7;
+}
+
+.dropdown-menu.mostrar {
+    display: block;
+    animation: fadeInDropdown 0.2s ease-out;
+}
+
+@keyframes fadeInDropdown {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 📊 TABLA DE CONTENIDOS PREMIUM */
+.contenedor-tabla {
+    background: var(--table-bg);
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+}
+
+.tabla-mantenimiento {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+.tabla-mantenimiento th {
+    background-color: #f5f5f7;
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 16px 20px;
+    font-size: 13px;
+    letter-spacing: -0.1px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tabla-mantenimiento td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #f5f5f7;
+    color: #333336;
+    vertical-align: middle;
+}
+
+.tabla-mantenimiento tr:last-child td {
+    border-bottom: none;
+}
+
+.id-celda {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.producto-destacado {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.precio-celda {
+    font-weight: 600;
+}
+
+.wrapper-img-tabla {
+    width: 44px;
+    height: 44px;
+    background-color: #f5f5f7;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+}
+
+.tabla-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.badge-cat {
+    background-color: #e8e8ed;
+    color: #424245;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.tabla-vacia {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 40px !important;
+}
+
+/* Acciones en Tabla */
+.acciones-celda {
+    width: 180px;
+}
+
+.grupo-acciones {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-accion {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    font-family: var(--font-stack);
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.btn-editar {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.btn-editar:hover {
+    background-color: #f5f5f7;
+}
+
+.btn-eliminar {
+    background-color: rgba(255, 59, 48, 0.08);
+    border: 1px solid transparent;
+    color: var(--danger-color);
+}
+
+.btn-eliminar:hover {
+    background-color: var(--danger-color);
+    color: #ffffff;
+}
+
+/* 📦 MODALES EXCLUSIVOS ESTILO APPLE */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: var(--modal-overlay);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.activo {
+    display: flex;
+    animation: fadeInModal 0.25s ease-out;
+}
+
+.modal-contenido {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 460px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.04);
+}
+
+@keyframes fadeInModal {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.btn-cerrar {
+    position: absolute;
+    top: 20px; right: 20px;
+    font-size: 22px;
+    cursor: pointer;
+    border: none;
+    background: #f5f5f7;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    transition: background-color 0.15s;
+}
+
+.btn-cerrar:hover {
+    background-color: #e8e8ed;
+    color: var(--text-main);
+}
+
+.modal-titulo {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 24px;
+    letter-spacing: -0.3px;
+}
+
+/* Formularios dentro del modal */
+.form-grupo {
+    margin-bottom: 18px;
+}
+
+.form-grupo label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 14px;
+    font-family: var(--font-stack);
+    font-size: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    background-color: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+    border-color: #28a745;
+    box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.12);
+}
+
+.select-custom {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%236e6e73' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 14px;
+    padding-right: 36px;
+}
+
+.file-input {
+    padding: 8px;
+    font-size: 12px;
+    background-color: #f5f5f7;
+    cursor: pointer;
+}
+
+.form-ayuda {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Botones del Formulario */
+.modal-acciones-fila {
+    display: flex;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: var(--font-stack);
+    font-size: 14px;
+    font-weight: 600;
+    transition: opacity 0.15s, background-color 0.15s;
+}
+
+.btn-submit:hover {
+    opacity: 0.9;
+}
+
+.btn-submit-guardar {
+    background-color: var(--accent);
+    color: #ffffff;
+}
+
+.btn-submit-actualizar {
+    background-color: var(--warning-color);
+    color: #ffffff;
+}
+
+.btn-submit-cancelar {
+    background-color: #e8e8ed;
+    color: #424245;
+}
+
+/* ==========================================================================
+   🔥 AJUSTES EXCLUSIVOS PARA EL MANTENIMIENTO DE MARCAS
+   ========================================================================== */
+
+/* Centrado explícito para las celdas de acciones fijas */
+.tabla-mantenimiento th.texto-centro,
+.tabla-mantenimiento td.acciones-celda {
+    text-align: center;
+}
+
+/* Suavizado en la respuesta de los botones dentro de la fila */
+.tabla-mantenimiento tbody tr:hover {
+    background-color: rgba(245, 245, 247, 0.4);
+    transition: background-color 0.2s ease;
+}

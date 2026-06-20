@@ -9,12 +9,13 @@
 
 <nav>
     <div class="logo">
-        <img th:src="@{/css/images2/logo.png}" alt="Logo de la Tienda">
+        <img th:src="@{/css/images2/logo6.png}" alt="Logo de la Tienda">
     </div>
     <div class="nav-links">
         <a th:href="@{/tienda}">Inicio</a>
         <a th:href="@{/tienda}">Productos</a>
         <a th:href="@{/productos}" sec:authorize="hasRole('ADMIN')">Mantenimiento</a>
+        <a th:href="@{/mis-compras}" sec:authorize="hasRole('ADMIN')">Ventas</a>
         <a th:href="@{/tienda/carrito}">Ver Carrito 🛒</a>
     </div>
 </nav>

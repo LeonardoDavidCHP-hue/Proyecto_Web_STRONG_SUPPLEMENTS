@@ -23,4 +23,8 @@ public class DetalleVenta {
 
     @ManyToOne
     private Venta venta;
+
+    public String getNombreProducto() {
+        return producto.getNombre();
+    }
 }

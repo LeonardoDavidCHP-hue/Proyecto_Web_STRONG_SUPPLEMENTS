@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Compras - Historial de Ventas</title>
+    <!-- Tus hojas de estilos unificadas -->
+    <link rel="stylesheet" th:href="@{/css/prueba1.css}">
+    <link rel="stylesheet" th:href="@{/css/prueba3.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <img th:src="@{/css/images2/logo6.png}" alt="Logo de la Tienda">
+        </div>
+        <div class="nav-links">
+            <a th:href="@{/tienda}" class="nav-link">Inicio</a>
+            <a th:href="@{/tienda}" class="nav-link">Productos</a>
+
+            <!-- Dropdown Mantenimiento Reutilizable -->
+            <div class="dropdown" sec:authorize="hasRole('ADMIN')">
+                <button type="button" class="btn-dropdown nav-link" onclick="toggleDropdown(event)">
+                    Mantenimiento <span class="arrow-indicator">▾</span>
+                </button>
+                <div id="dropdownMantenimiento" class="dropdown-menu">
+                    <a th:href="@{/productos}">📦 Productos</a>
+                    <a th:href="@{/categorias}">🏷️ Categorías</a>
+                    <a th:href="@{/marcas}">🔥 Marcas</a>
+                </div>
+            </div>
+
+            <a th:href="@{/mis-compras}" class="nav-link admin-link activo" sec:authorize="hasRole('ADMIN')">📊 Ventas</a>
+        </div>
+
+        <div class="nav-actions">
+            <a th:href="@{/tienda/carrito}" class="btn-carrito">
+                <span>Ver Carrito</span>
+                <span class="icon-cart">🛒</span>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<header class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <span class="hero-tag admin-tag" style="background-color: rgba(230, 126, 34, 0.2); color: #e67e22;">Sales History</span>
+        <h1>Historial de Ventas</h1>
+        <p>Revisa el registro de órdenes realizadas y descarga tus comprobantes en PDF de manera rápida.</p>
+    </div>
+</header>
+
+<main class="main-content">
+    <div class="encabezado-mantenimiento">
+        <h2>Registro de Órdenes</h2>
+    </div>
+
+    <!-- Estructura de tabla optimizada -->
+    <div class="contenedor-tabla">
+        <table class="tabla-mantenimiento">
+            <thead>
+            <tr>
+                <th style="width: 15%;">ID</th>
+                <th style="width: 45%;">Cliente / Comprador</th>
+                <th style="width: 20%;">Total</th>
+                <th style="width: 20%;" class="texto-centro">Acción</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="v : ${ventas}">
+                <td th:text="${v.id}" class="id-celda">1</td>
+                <td th:text="${v.cliente?.nombre}" class="producto-destacado">Nombre del Cliente</td>
+                <td th:text="'$' + ${v.total}" style="font-weight: 600; color: #1d1d1f;">$0.00</td>
+                <td class="acciones-celda texto-centro">
+                    <a th:href="@{/factura/{id}(id=${v.id})}" target="_blank" class="btn-pdf">
+                        📄 Ver PDF
+                    </a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(ventas)}">
+                <td colspan="4" class="tabla-vacia">No hay compras o ventas registradas en el sistema.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-content">
+        <p>&copy; 2026 Suplementos FitStore - Proyecto Académico. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<script>
+    function toggleDropdown(event) {
+        event.stopPropagation();
+        document.getElementById("dropdownMantenimiento").classList.toggle("mostrar");
+    }
+
+    window.onclick = function(event) {
+        if (!event.target.matches('.btn-dropdown')) {
+            const dropdowns = document.getElementsByClassName("dropdown-menu");
+            for (let i = 0; i < dropdowns.length; i++) {
+                if (dropdowns[i].classList.contains('mostrar')) {
+                    dropdowns[i].classList.remove('mostrar');
+                }
+            }
+        }
+    }
+</script>
+</body>
+</html>
